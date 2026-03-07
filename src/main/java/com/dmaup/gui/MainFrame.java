@@ -443,7 +443,7 @@ public class MainFrame extends JFrame {
             transactions = DataGenerator.generateTransactions(numTrans, avgItems);
             
             StringBuilder sb = new StringBuilder();
-            sb.append(String.format("✅ Đã tạo %d transactions\n", transactions.size()));
+            sb.append(String.format("Đã tạo %d transactions\n", transactions.size()));
             sb.append(String.format("Tổng utility: %.2f\n", 
                 transactions.stream().mapToDouble(Transaction::getTransactionUtility).sum()));
             sb.append("\nMẫu 10 transactions đầu tiên:\n");
@@ -499,7 +499,7 @@ public class MainFrame extends JFrame {
             transactions = ExcelReader.readTransactions(filePath);
             
             StringBuilder sb = new StringBuilder();
-            sb.append(String.format("✅ Đã load %d transactions từ file\n", transactions.size()));
+            sb.append(String.format("Đã load %d transactions từ file\n", transactions.size()));
             sb.append(String.format("File: %s\n", file.getName()));
             sb.append(String.format("Tổng utility: %.2f\n", 
                 transactions.stream().mapToDouble(Transaction::getTransactionUtility).sum()));
