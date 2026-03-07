@@ -74,13 +74,13 @@ public class MainFrame extends JFrame {
         panel.setBackground(new Color(41, 128, 185));
         panel.setBorder(new EmptyBorder(15, 15, 15, 15));
         
-        JLabel titleLabel = new JLabel("DMAUP - High-Utility Pattern Mining");
-        titleLabel.setFont(new Font("Arial", Font.BOLD, 24));
+        JLabel titleLabel = new JLabel("2021 Average utility driven data analytics on damped windows for intelligent systems with data streams");
+        titleLabel.setFont(new Font("Arial", Font.BOLD, 18));
 //        titleLabel.setForeground(Color.WHITE);
 
 
         
-        JLabel subtitleLabel = new JLabel("Discounted Moving Average Utility Pattern Algorithm");
+        JLabel subtitleLabel = new JLabel("");
         subtitleLabel.setFont(new Font("Arial", Font.PLAIN, 14));
         subtitleLabel.setForeground(new Color(236, 240, 241));
         
@@ -147,7 +147,7 @@ public class MainFrame extends JFrame {
         autoPanel.add(tfAvgItems, gbc);
         
         gbc.gridx = 0; gbc.gridy = 2; gbc.gridwidth = 2;
-        JButton btnGenerate = new JButton("🔄 Tạo Dữ Liệu");
+        JButton btnGenerate = new JButton("Tạo Dữ Liệu");
         btnGenerate.setBackground(new Color(46, 204, 113));
 //        btnGenerate.setForeground(Color.WHITE);
         btnGenerate.setFocusPainted(false);
@@ -167,12 +167,12 @@ public class MainFrame extends JFrame {
         excelPanel.add(tfExcelPath, gbc);
         
         gbc.gridx = 1; gbc.gridy = 1; gbc.weightx = 0;
-        btnBrowse = new JButton("📂 Chọn File");
+        btnBrowse = new JButton("Chọn File");
         btnBrowse.addActionListener(e -> browseExcelFile());
         excelPanel.add(btnBrowse, gbc);
         
         gbc.gridx = 0; gbc.gridy = 2;
-        JButton btnLoadExcel = new JButton("📥 Load Dữ Liệu");
+        JButton btnLoadExcel = new JButton("Load Dữ Liệu");
         btnLoadExcel.setBackground(new Color(52, 152, 219));
 //        btnLoadExcel.setForeground(Color.WHITE);
         btnLoadExcel.setFocusPainted(false);
@@ -180,7 +180,7 @@ public class MainFrame extends JFrame {
         excelPanel.add(btnLoadExcel, gbc);
         
         gbc.gridx = 1; gbc.gridy = 2;
-        JButton btnCreateSample = new JButton("📝 Tạo File Mẫu");
+        JButton btnCreateSample = new JButton("Tạo File Mẫu");
         btnCreateSample.addActionListener(e -> createSampleExcel());
         excelPanel.add(btnCreateSample, gbc);
         
@@ -250,7 +250,7 @@ public class MainFrame extends JFrame {
         configPanel.add(tfMinUtility, gbc);
         
         gbc.gridx = 2;
-        JLabel lblMinUtilityDesc = new JLabel("(Ngưỡng utility tối thiểu)");
+        JLabel lblMinUtilityDesc = new JLabel("");
         lblMinUtilityDesc.setFont(new Font("Arial", Font.ITALIC, 11));
         lblMinUtilityDesc.setForeground(Color.GRAY);
         configPanel.add(lblMinUtilityDesc, gbc);
@@ -266,14 +266,14 @@ public class MainFrame extends JFrame {
         configPanel.add(tfDiscountFactor, gbc);
         
         gbc.gridx = 2;
-        JLabel lblDiscountDesc = new JLabel("(0 < α ≤ 1, khuyến nghị: 0.8-0.95)");
+        JLabel lblDiscountDesc = new JLabel("");
         lblDiscountDesc.setFont(new Font("Arial", Font.ITALIC, 11));
         lblDiscountDesc.setForeground(Color.GRAY);
         configPanel.add(lblDiscountDesc, gbc);
         
         gbc.gridx = 0; gbc.gridy = 2; gbc.gridwidth = 3;
         gbc.fill = GridBagConstraints.HORIZONTAL;
-        btnRun = new JButton("🚀 CHẠY THUẬT TOÁN DMAUP");
+        btnRun = new JButton("CHẠY THUẬT TOÁN DMAUP");
         btnRun.setFont(new Font("Arial", Font.BOLD, 16));
         btnRun.setBackground(new Color(231, 76, 60));
 //        btnRun.setForeground(Color.WHITE);
@@ -386,14 +386,14 @@ public class MainFrame extends JFrame {
         
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 10));
         
-        btnExportCSV = new JButton("📄 Xuất CSV");
+        btnExportCSV = new JButton("Xuất CSV");
         btnExportCSV.setFont(new Font("Arial", Font.PLAIN, 13));
         btnExportCSV.setBackground(new Color(52, 152, 219));
 //        btnExportCSV.setForeground(Color.WHITE);
         btnExportCSV.setFocusPainted(false);
         btnExportCSV.addActionListener(e -> exportCSV());
         
-        btnExportReport = new JButton("📋 Xuất Báo Cáo");
+        btnExportReport = new JButton("Xuất Báo Cáo");
         btnExportReport.setFont(new Font("Arial", Font.PLAIN, 13));
         btnExportReport.setBackground(new Color(52, 152, 219));
 //        btnExportReport.setForeground(Color.WHITE);
@@ -414,7 +414,7 @@ public class MainFrame extends JFrame {
         JPanel panel = new JPanel(new FlowLayout(FlowLayout.CENTER));
         panel.setBackground(new Color(236, 240, 241));
         
-        JLabel footerLabel = new JLabel("© 2024 DMAUP Analysis Tool - Apache NetBeans Version");
+        JLabel footerLabel = new JLabel();
         footerLabel.setFont(new Font("Arial", Font.ITALIC, 11));
         footerLabel.setForeground(Color.GRAY);
         
@@ -566,7 +566,7 @@ public class MainFrame extends JFrame {
             SwingWorker<DMAUPResult, String> worker = new SwingWorker<DMAUPResult, String>() {
                 @Override
                 protected DMAUPResult doInBackground() throws Exception {
-                    publish("🔍 Bắt đầu khai thác patterns...\n");
+                    publish("Bắt đầu khai thác patterns...\n");
                     
                     DMAUPAlgorithm dmaup = new DMAUPAlgorithm(transactions, minUtility, discountFactor);
                     
