@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.dmaup.model;
 
 import java.util.ArrayList;
@@ -58,10 +54,21 @@ public class Pattern implements Comparable<Pattern> {
         return items.size();
     }
     
+    /**
+     * ⭐ THÊM MỚI: Tính Average Utility (AU)
+     * AU = Total Utility / Support
+     */
+    public double getAverageUtility() {
+        if (support == 0) {
+            return 0.0;
+        }
+        return utility / support;
+    }
+    
     @Override
     public String toString() {
-        return String.format("%s: utility=%.2f, support=%d", 
-                           getPatternString(), utility, support);
+        return String.format("%s: utility=%.2f, support=%d, AU=%.2f", 
+                           getPatternString(), utility, support, getAverageUtility());
     }
     
     @Override

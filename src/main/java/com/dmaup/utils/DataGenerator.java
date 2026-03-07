@@ -11,7 +11,7 @@ import java.util.Random;
 
 public class DataGenerator {
     
-    private static final String[] ITEMS = {"A", "B", "C", "D", "E", "F", "G", "H"};
+    private static final String[] ITEMS = {"coffee", "tea", "milk", "chocolate", "snack", "juice", "coldbrew", "milkshake"};
     private static final double[] PROFITS = {10, 15, 20, 25, 30, 35, 40, 45};
     
     public static List<Transaction> generateTransactions(int numTransactions, 
