@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.dmaup.algorithm;
 
 import com.dmaup.model.*;
@@ -13,15 +9,31 @@ public class DMAUPAlgorithm {
     
     private List<Transaction> transactions;
     private double minUtilityThreshold;
+    private double minAverageUtility;     // ⭐ THÊM MỚI - Ngưỡng AU tối thiểu
     private double discountFactor;
     private PerformanceTimer timer;
     private Map<String, Double> itemUtilities;
     
+    // ⭐ Constructor cũ - giữ lại cho tương thích
     public DMAUPAlgorithm(List<Transaction> transactions, 
                          double minUtilityThreshold, 
                          double discountFactor) {
         this.transactions = transactions;
         this.minUtilityThreshold = minUtilityThreshold;
+        this.minAverageUtility = 0.0;  // Không lọc theo AU
+        this.discountFactor = discountFactor;
+        this.timer = new PerformanceTimer();
+        this.itemUtilities = new HashMap<>();
+    }
+    
+    // ⭐ Constructor MỚI - với minAU
+    public DMAUPAlgorithm(List<Transaction> transactions, 
+                         double minUtilityThreshold,
+                         double minAverageUtility,
+                         double discountFactor) {
+        this.transactions = transactions;
+        this.minUtilityThreshold = minUtilityThreshold;
+        this.minAverageUtility = minAverageUtility;  // ⭐ LỌC THEO AU
         this.discountFactor = discountFactor;
         this.timer = new PerformanceTimer();
         this.itemUtilities = new HashMap<>();
@@ -30,13 +42,16 @@ public class DMAUPAlgorithm {
     public DMAUPResult mine() {
         timer.start("DMAUP Total Execution");
         
-        DMAUPResult result = new DMAUPResult(minUtilityThreshold, discountFactor);
+        // ⭐ Tạo result với minAU
+        DMAUPResult result = new DMAUPResult(minUtilityThreshold, minAverageUtility, discountFactor);
         
         double totalUtility = calculateTotalUtility();
         result.setTotalUtility(totalUtility);
         result.setTotalTransactions(transactions.size());
         
         System.out.println("\n🔍 BẮT ĐẦU KHAI THÁC PATTERNS...");
+        System.out.printf("   📌 Min Utility Threshold: %.2f%n", minUtilityThreshold);
+        System.out.printf("   📌 Min Average Utility (AU): %.2f%n", minAverageUtility);  // ⭐ HIỂN THỊ
         
         timer.start("Calculate TWU");
         calculateTransactionWeightedUtility();
@@ -54,12 +69,19 @@ public class DMAUPAlgorithm {
         
         timer.start("Apply Discount Factor");
         List<Pattern> discountedPatterns = applyDiscountFactor(patterns);
-        System.out.printf("   ✓ Sau discount: %d high-utility patterns%n", discountedPatterns.size());
+        System.out.printf("   ✓ Sau discount: %d patterns%n", discountedPatterns.size());
         timer.stop("Apply Discount Factor");
         
+        // ⭐ LỌC THEO AU
+        timer.start("Filter by AU");
+        List<Pattern> filteredByAU = filterByAverageUtility(discountedPatterns);
+        System.out.printf("   ✓ Sau lọc AU ≥ %.2f: %d high-utility patterns%n", 
+                         minAverageUtility, filteredByAU.size());
+        timer.stop("Filter by AU");
+        
         timer.start("Extend Patterns");
-        List<Pattern> allHighUtilityPatterns = new ArrayList<>(discountedPatterns);
-        List<Pattern> currentPatterns = discountedPatterns;
+        List<Pattern> allHighUtilityPatterns = new ArrayList<>(filteredByAU);
+        List<Pattern> currentPatterns = filteredByAU;
         
         int k = 2;
         while (!currentPatterns.isEmpty() && k <= 5) {
@@ -71,17 +93,23 @@ public class DMAUPAlgorithm {
             }
             
             List<Pattern> discountedKPatterns = applyDiscountFactor(kPatterns);
-            System.out.printf("      ✓ Tìm thấy %d high-utility %d-patterns%n", 
-                            discountedKPatterns.size(), k);
             
-            allHighUtilityPatterns.addAll(discountedKPatterns);
-            currentPatterns = discountedKPatterns;
+            // ⭐ LỌC THEO AU CHO K-PATTERNS
+            List<Pattern> filteredKPatterns = filterByAverageUtility(discountedKPatterns);
+            
+            System.out.printf("      ✓ Tìm thấy %d high-utility %d-patterns (AU ≥ %.2f)%n", 
+                            filteredKPatterns.size(), k, minAverageUtility);
+            
+            allHighUtilityPatterns.addAll(filteredKPatterns);
+            currentPatterns = filteredKPatterns;
             k++;
         }
         timer.stop("Extend Patterns");
         
         timer.start("Sort Results");
-        Collections.sort(allHighUtilityPatterns);
+        // ⭐ SẮP XẾP THEO AU THAY VÌ UTILITY
+        Collections.sort(allHighUtilityPatterns, (p1, p2) -> 
+            Double.compare(p2.getAverageUtility(), p1.getAverageUtility()));
         timer.stop("Sort Results");
         
         result.setHighUtilityPatterns(allHighUtilityPatterns);
@@ -92,6 +120,19 @@ public class DMAUPAlgorithm {
         System.out.println("\n✅ HOÀN THÀNH KHAI THÁC!");
         
         return result;
+    }
+    
+    /**
+     * ⭐ PHƯƠNG THỨC MỚI: Lọc patterns theo Average Utility
+     */
+    private List<Pattern> filterByAverageUtility(List<Pattern> patterns) {
+        if (minAverageUtility <= 0) {
+            return patterns;  // Không lọc nếu minAU = 0
+        }
+        
+        return patterns.stream()
+                .filter(pattern -> pattern.getAverageUtility() >= minAverageUtility)
+                .collect(Collectors.toList());
     }
     
     private double calculateTotalUtility() {

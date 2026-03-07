@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.dmaup.model;
 
 import java.util.ArrayList;
@@ -9,7 +5,8 @@ import java.util.List;
 
 public class DMAUPResult {
     private List<Pattern> highUtilityPatterns;
-    private double minUtilityThreshold;
+    private double minUtilityThreshold;      // Giữ lại cho tương thích
+    private double minAverageUtility;        // ⭐ THÊM MỚI
     private double discountFactor;
     private int totalTransactions;
     private double totalUtility;
@@ -18,7 +15,21 @@ public class DMAUPResult {
     public DMAUPResult(double minUtilityThreshold, double discountFactor) {
         this.highUtilityPatterns = new ArrayList<>();
         this.minUtilityThreshold = minUtilityThreshold;
+        this.minAverageUtility = 0.0;  // ⭐ Mặc định
         this.discountFactor = discountFactor;
+        this.totalTransactions = 0;
+        this.totalUtility = 0.0;
+        this.executionTimeMs = 0;
+        
+    }
+    
+    // ⭐ THÊM constructor mới với minAU
+    public DMAUPResult(double minUtilityThreshold, double minAverageUtility, double discountFactor) {
+        this.highUtilityPatterns = new ArrayList<>();
+        this.minUtilityThreshold = minUtilityThreshold;
+        this.minAverageUtility = minAverageUtility;
+        this.discountFactor = discountFactor;
+        
         this.totalTransactions = 0;
         this.totalUtility = 0.0;
         this.executionTimeMs = 0;
@@ -38,6 +49,16 @@ public class DMAUPResult {
     
     public double getMinUtilityThreshold() {
         return minUtilityThreshold;
+    }
+ 
+    
+    // ⭐ THÊM getter cho minAU
+    public double getMinAverageUtility() {
+        return minAverageUtility;
+    }
+    
+    public void setMinAverageUtility(double minAverageUtility) {
+        this.minAverageUtility = minAverageUtility;
     }
     
     public double getDiscountFactor() {
@@ -80,6 +101,7 @@ public class DMAUPResult {
         System.out.printf("   - Tổng số transactions: %d%n", totalTransactions);
         System.out.printf("   - Tổng utility: %.2f%n", totalUtility);
         System.out.printf("   - Min utility threshold: %.2f%n", minUtilityThreshold);
+        System.out.printf("   - Min average utility (AU): %.2f%n", minAverageUtility);  // ⭐ THÊM
         System.out.printf("   - Discount factor: %.2f%n", discountFactor);
         System.out.printf("   - Số patterns tìm được: %d%n", highUtilityPatterns.size());
         System.out.printf("   - Thời gian thực thi: %d ms%n", executionTimeMs);
