@@ -57,9 +57,9 @@ public class MainFrame extends JFrame {
         mainPanel.add(createHeaderPanel(), BorderLayout.NORTH);
         
         tabbedPane = new JTabbedPane();
-        tabbedPane.addTab("📁 Nhập Dữ Liệu", createDataInputTab());
-        tabbedPane.addTab("⚙️ Cấu Hình & Chạy", createConfigTab());
-        tabbedPane.addTab("📊 Kết Quả", createResultsTab());
+        tabbedPane.addTab("Nhập Dữ Liệu", createDataInputTab());
+        tabbedPane.addTab("Cấu Hình & Chạy", createConfigTab());
+        tabbedPane.addTab("Kết Quả", createResultsTab());
         
         mainPanel.add(tabbedPane, BorderLayout.CENTER);
         mainPanel.add(createFooterPanel(), BorderLayout.SOUTH);
@@ -624,12 +624,12 @@ public class MainFrame extends JFrame {
         
         // Summary
         StringBuilder sb = new StringBuilder();
-        sb.append(String.format("📊 Tổng số transactions: %d\n", result.getTotalTransactions()));
-        sb.append(String.format("💰 Tổng utility: %.2f\n", result.getTotalUtility()));
-        sb.append(String.format("📈 Min utility threshold: %.2f\n", result.getMinUtilityThreshold()));
-        sb.append(String.format("🔻 Discount factor: %.2f\n", result.getDiscountFactor()));
-        sb.append(String.format("✅ Số patterns tìm được: %d\n", result.getPatternCount()));
-        sb.append(String.format("⏱️ Thời gian thực thi: %d ms", result.getExecutionTimeMs()));
+        sb.append(String.format("Tổng số transactions: %d\n", result.getTotalTransactions()));
+        sb.append(String.format("Tổng utility: %.2f\n", result.getTotalUtility()));
+        sb.append(String.format("Min utility threshold: %.2f\n", result.getMinUtilityThreshold()));
+        sb.append(String.format("Discount factor: %.2f\n", result.getDiscountFactor()));
+        sb.append(String.format("Số patterns tìm được: %d\n", result.getPatternCount()));
+        sb.append(String.format("Thời gian thực thi: %d ms", result.getExecutionTimeMs()));
         
         taSummary.setText(sb.toString());
         
