@@ -48,7 +48,7 @@ public class MainFrame extends JFrame {
     
     private void initComponents() {
         setTitle("DMAUP - Discounted Moving Average Utility Pattern Mining");
-        setSize(1100, 700);  // ⭐ Tăng width để chứa cột mới
+        setSize(1100, 700);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         
         JPanel mainPanel = new JPanel(new BorderLayout(10, 10));
@@ -57,9 +57,9 @@ public class MainFrame extends JFrame {
         mainPanel.add(createHeaderPanel(), BorderLayout.NORTH);
         
         tabbedPane = new JTabbedPane();
-        tabbedPane.addTab("Nhập Dữ Liệu", createDataInputTab());
-        tabbedPane.addTab("Cấu Hình & Chạy", createConfigTab());
-        tabbedPane.addTab("Kết Quả", createResultsTab());
+        tabbedPane.addTab("📁 Nhập Dữ Liệu", createDataInputTab());
+        tabbedPane.addTab("⚙️ Cấu Hình & Chạy", createConfigTab());
+        tabbedPane.addTab("📊 Kết Quả", createResultsTab());
         
         mainPanel.add(tabbedPane, BorderLayout.CENTER);
         mainPanel.add(createFooterPanel(), BorderLayout.SOUTH);
@@ -67,20 +67,16 @@ public class MainFrame extends JFrame {
         add(mainPanel);
     }
     
-    // ... (các phương thức createHeaderPanel, createDataInputTab, createConfigTab giữ nguyên)
-    
     private JPanel createHeaderPanel() {
         JPanel panel = new JPanel(new BorderLayout());
         panel.setBackground(new Color(41, 128, 185));
         panel.setBorder(new EmptyBorder(15, 15, 15, 15));
         
-        JLabel titleLabel = new JLabel("2021 Average utility driven data analytics on damped windows for intelligent systems with data streams");
-        titleLabel.setFont(new Font("Arial", Font.BOLD, 18));
-//        titleLabel.setForeground(Color.WHITE);
-
-
+        JLabel titleLabel = new JLabel("DMAUP - High-Utility Pattern Mining");
+        titleLabel.setFont(new Font("Arial", Font.BOLD, 24));
+        titleLabel.setForeground(Color.WHITE);
         
-        JLabel subtitleLabel = new JLabel("");
+        JLabel subtitleLabel = new JLabel("Discounted Moving Average Utility Pattern Algorithm");
         subtitleLabel.setFont(new Font("Arial", Font.PLAIN, 14));
         subtitleLabel.setForeground(new Color(236, 240, 241));
         
@@ -147,9 +143,9 @@ public class MainFrame extends JFrame {
         autoPanel.add(tfAvgItems, gbc);
         
         gbc.gridx = 0; gbc.gridy = 2; gbc.gridwidth = 2;
-        JButton btnGenerate = new JButton("Tạo Dữ Liệu");
+        JButton btnGenerate = new JButton("🔄 Tạo Dữ Liệu");
         btnGenerate.setBackground(new Color(46, 204, 113));
-//        btnGenerate.setForeground(Color.WHITE);
+        btnGenerate.setForeground(Color.WHITE);
         btnGenerate.setFocusPainted(false);
         btnGenerate.addActionListener(e -> generateData());
         autoPanel.add(btnGenerate, gbc);
@@ -167,20 +163,20 @@ public class MainFrame extends JFrame {
         excelPanel.add(tfExcelPath, gbc);
         
         gbc.gridx = 1; gbc.gridy = 1; gbc.weightx = 0;
-        btnBrowse = new JButton("Chọn File");
+        btnBrowse = new JButton("📂 Chọn File");
         btnBrowse.addActionListener(e -> browseExcelFile());
         excelPanel.add(btnBrowse, gbc);
         
         gbc.gridx = 0; gbc.gridy = 2;
-        JButton btnLoadExcel = new JButton("Load Dữ Liệu");
+        JButton btnLoadExcel = new JButton("📥 Load Dữ Liệu");
         btnLoadExcel.setBackground(new Color(52, 152, 219));
-//        btnLoadExcel.setForeground(Color.WHITE);
+        btnLoadExcel.setForeground(Color.WHITE);
         btnLoadExcel.setFocusPainted(false);
         btnLoadExcel.addActionListener(e -> loadExcelData());
         excelPanel.add(btnLoadExcel, gbc);
         
         gbc.gridx = 1; gbc.gridy = 2;
-        JButton btnCreateSample = new JButton("Tạo File Mẫu");
+        JButton btnCreateSample = new JButton("📝 Tạo File Mẫu");
         btnCreateSample.addActionListener(e -> createSampleExcel());
         excelPanel.add(btnCreateSample, gbc);
         
@@ -250,7 +246,7 @@ public class MainFrame extends JFrame {
         configPanel.add(tfMinUtility, gbc);
         
         gbc.gridx = 2;
-        JLabel lblMinUtilityDesc = new JLabel("");
+        JLabel lblMinUtilityDesc = new JLabel("(Ngưỡng utility tối thiểu)");
         lblMinUtilityDesc.setFont(new Font("Arial", Font.ITALIC, 11));
         lblMinUtilityDesc.setForeground(Color.GRAY);
         configPanel.add(lblMinUtilityDesc, gbc);
@@ -266,17 +262,17 @@ public class MainFrame extends JFrame {
         configPanel.add(tfDiscountFactor, gbc);
         
         gbc.gridx = 2;
-        JLabel lblDiscountDesc = new JLabel("");
+        JLabel lblDiscountDesc = new JLabel("(0 < α ≤ 1, khuyến nghị: 0.8-0.95)");
         lblDiscountDesc.setFont(new Font("Arial", Font.ITALIC, 11));
         lblDiscountDesc.setForeground(Color.GRAY);
         configPanel.add(lblDiscountDesc, gbc);
         
         gbc.gridx = 0; gbc.gridy = 2; gbc.gridwidth = 3;
         gbc.fill = GridBagConstraints.HORIZONTAL;
-        btnRun = new JButton("CHẠY THUẬT TOÁN DMAUP");
+        btnRun = new JButton("🚀 CHẠY THUẬT TOÁN DMAUP");
         btnRun.setFont(new Font("Arial", Font.BOLD, 16));
         btnRun.setBackground(new Color(231, 76, 60));
-//        btnRun.setForeground(Color.WHITE);
+        btnRun.setForeground(Color.WHITE);
         btnRun.setFocusPainted(false);
         btnRun.setPreferredSize(new Dimension(300, 50));
         btnRun.addActionListener(e -> runDMAUP());
@@ -311,7 +307,7 @@ public class MainFrame extends JFrame {
     }
     
     /**
-     * ⭐ CẬP NHẬT: Thêm cột AU vào bảng kết quả
+     * ⭐ CẬP NHẬT: Thêm tooltip và chú thích cho cột AU
      */
     private JPanel createResultsTab() {
         JPanel panel = new JPanel(new BorderLayout(10, 10));
@@ -337,15 +333,15 @@ public class MainFrame extends JFrame {
         JPanel tablePanel = new JPanel(new BorderLayout());
         tablePanel.setBorder(BorderFactory.createTitledBorder(
             BorderFactory.createLineBorder(new Color(39, 174, 96), 2),
-            "High-Utility Patterns",
+            "High-Utility Patterns (AU = Utility / Size)",  // ⭐ CẬP NHẬT TIÊU ĐỀ
             TitledBorder.LEFT,
             TitledBorder.TOP,
             new Font("Arial", Font.BOLD, 14),
             new Color(39, 174, 96)
         ));
         
-        // ⭐ THÊM CỘT AU
-        String[] columns = {"#", "Pattern", "Utility", "Support", "Size", "AU"};
+        // ⭐ CẬP NHẬT: Header cột AU với tooltip
+        String[] columns = {"#", "Pattern", "Utility", "Support", "Size", "AU (U/Size)"};
         tableModel = new DefaultTableModel(columns, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
@@ -357,25 +353,35 @@ public class MainFrame extends JFrame {
         tableResults.setFont(new Font("Arial", Font.PLAIN, 12));
         tableResults.getTableHeader().setFont(new Font("Arial", Font.BOLD, 12));
         tableResults.getTableHeader().setBackground(new Color(39, 174, 96));
-//        tableResults.getTableHeader().setForeground(Color.WHITE);
+        tableResults.getTableHeader().setForeground(Color.WHITE);
         tableResults.setRowHeight(25);
         
-        // ⭐ CẬP NHẬT: Thiết lập độ rộng cột
+        // ⭐ THÊM: Tooltip cho header
+        tableResults.getTableHeader().setToolTipText(
+            "<html>" +
+            "<b>AU (Average Utility)</b> = Total Utility / Size<br>" +
+            "- Size: Số lượng items trong pattern<br>" +
+            "- Support: Số lần pattern xuất hiện<br>" +
+            "- Utility: Tổng giá trị utility" +
+            "</html>"
+        );
+        
+        // Thiết lập độ rộng cột
         tableResults.getColumnModel().getColumn(0).setPreferredWidth(40);   // #
-        tableResults.getColumnModel().getColumn(1).setPreferredWidth(200);  // Pattern
+        tableResults.getColumnModel().getColumn(1).setPreferredWidth(180);  // Pattern
         tableResults.getColumnModel().getColumn(2).setPreferredWidth(100);  // Utility
         tableResults.getColumnModel().getColumn(3).setPreferredWidth(80);   // Support
         tableResults.getColumnModel().getColumn(4).setPreferredWidth(60);   // Size
-        tableResults.getColumnModel().getColumn(5).setPreferredWidth(100);  // AU ⭐ MỚI
+        tableResults.getColumnModel().getColumn(5).setPreferredWidth(120);  // AU
         
-        // ⭐ THÊM: Căn giữa các cột số
+        // Căn giữa các cột số
         DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
         centerRenderer.setHorizontalAlignment(JLabel.CENTER);
         tableResults.getColumnModel().getColumn(0).setCellRenderer(centerRenderer);
         tableResults.getColumnModel().getColumn(3).setCellRenderer(centerRenderer);
         tableResults.getColumnModel().getColumn(4).setCellRenderer(centerRenderer);
         
-        // ⭐ THÊM: Căn phải các cột số thực
+        // Căn phải các cột số thực
         DefaultTableCellRenderer rightRenderer = new DefaultTableCellRenderer();
         rightRenderer.setHorizontalAlignment(JLabel.RIGHT);
         tableResults.getColumnModel().getColumn(2).setCellRenderer(rightRenderer);
@@ -384,19 +390,27 @@ public class MainFrame extends JFrame {
         JScrollPane scrollTable = new JScrollPane(tableResults);
         tablePanel.add(scrollTable, BorderLayout.CENTER);
         
+        // ⭐ THÊM: Panel chú thích
+        JPanel notePanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        JLabel noteLabel = new JLabel("💡 Chú thích: AU (Average Utility) = Total Utility / Size (số items trong pattern)");
+        noteLabel.setFont(new Font("Arial", Font.ITALIC, 11));
+        noteLabel.setForeground(new Color(52, 73, 94));
+        notePanel.add(noteLabel);
+        tablePanel.add(notePanel, BorderLayout.SOUTH);
+        
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 10));
         
-        btnExportCSV = new JButton("Xuất CSV");
+        btnExportCSV = new JButton("📄 Xuất CSV");
         btnExportCSV.setFont(new Font("Arial", Font.PLAIN, 13));
         btnExportCSV.setBackground(new Color(52, 152, 219));
-//        btnExportCSV.setForeground(Color.WHITE);
+        btnExportCSV.setForeground(Color.WHITE);
         btnExportCSV.setFocusPainted(false);
         btnExportCSV.addActionListener(e -> exportCSV());
         
-        btnExportReport = new JButton("Xuất Báo Cáo");
+        btnExportReport = new JButton("📋 Xuất Báo Cáo");
         btnExportReport.setFont(new Font("Arial", Font.PLAIN, 13));
         btnExportReport.setBackground(new Color(52, 152, 219));
-//        btnExportReport.setForeground(Color.WHITE);
+        btnExportReport.setForeground(Color.WHITE);
         btnExportReport.setFocusPainted(false);
         btnExportReport.addActionListener(e -> exportReport());
         
@@ -414,7 +428,7 @@ public class MainFrame extends JFrame {
         JPanel panel = new JPanel(new FlowLayout(FlowLayout.CENTER));
         panel.setBackground(new Color(236, 240, 241));
         
-        JLabel footerLabel = new JLabel();
+        JLabel footerLabel = new JLabel("© 2024 DMAUP Analysis Tool - Apache NetBeans Version");
         footerLabel.setFont(new Font("Arial", Font.ITALIC, 11));
         footerLabel.setForeground(Color.GRAY);
         
@@ -423,8 +437,7 @@ public class MainFrame extends JFrame {
         return panel;
     }
     
-    // ... (các event handler giữ nguyên: generateData, browseExcelFile, loadExcelData, createSampleExcel)
-    
+    // Event handlers (giữ nguyên từ code trước)
     private void generateData() {
         try {
             int numTrans = Integer.parseInt(tfNumTransactions.getText().trim());
@@ -443,7 +456,7 @@ public class MainFrame extends JFrame {
             transactions = DataGenerator.generateTransactions(numTrans, avgItems);
             
             StringBuilder sb = new StringBuilder();
-            sb.append(String.format("Đã tạo %d transactions\n", transactions.size()));
+            sb.append(String.format("✅ Đã tạo %d transactions\n", transactions.size()));
             sb.append(String.format("Tổng utility: %.2f\n", 
                 transactions.stream().mapToDouble(Transaction::getTransactionUtility).sum()));
             sb.append("\nMẫu 10 transactions đầu tiên:\n");
@@ -499,7 +512,7 @@ public class MainFrame extends JFrame {
             transactions = ExcelReader.readTransactions(filePath);
             
             StringBuilder sb = new StringBuilder();
-            sb.append(String.format("Đã load %d transactions từ file\n", transactions.size()));
+            sb.append(String.format("✅ Đã load %d transactions từ file\n", transactions.size()));
             sb.append(String.format("File: %s\n", file.getName()));
             sb.append(String.format("Tổng utility: %.2f\n", 
                 transactions.stream().mapToDouble(Transaction::getTransactionUtility).sum()));
@@ -566,7 +579,7 @@ public class MainFrame extends JFrame {
             SwingWorker<DMAUPResult, String> worker = new SwingWorker<DMAUPResult, String>() {
                 @Override
                 protected DMAUPResult doInBackground() throws Exception {
-                    publish("Bắt đầu khai thác patterns...\n");
+                    publish("🔍 Bắt đầu khai thác patterns...\n");
                     
                     DMAUPAlgorithm dmaup = new DMAUPAlgorithm(transactions, minUtility, discountFactor);
                     
@@ -617,23 +630,21 @@ public class MainFrame extends JFrame {
     }
     
     /**
-     * ⭐ CẬP NHẬT: Hiển thị kết quả với cột AU
+     * ⭐ Hiển thị kết quả với công thức AU = Utility / Size
      */
     private void displayResults() {
         if (result == null) return;
         
-        // Summary
         StringBuilder sb = new StringBuilder();
-        sb.append(String.format("Tổng số transactions: %d\n", result.getTotalTransactions()));
-        sb.append(String.format("Tổng utility: %.2f\n", result.getTotalUtility()));
-        sb.append(String.format("Min utility threshold: %.2f\n", result.getMinUtilityThreshold()));
-        sb.append(String.format("Discount factor: %.2f\n", result.getDiscountFactor()));
-        sb.append(String.format("Số patterns tìm được: %d\n", result.getPatternCount()));
-        sb.append(String.format("Thời gian thực thi: %d ms", result.getExecutionTimeMs()));
+        sb.append(String.format("📊 Tổng số transactions: %d\n", result.getTotalTransactions()));
+        sb.append(String.format("💰 Tổng utility: %.2f\n", result.getTotalUtility()));
+        sb.append(String.format("📈 Min utility threshold: %.2f\n", result.getMinUtilityThreshold()));
+        sb.append(String.format("🔻 Discount factor: %.2f\n", result.getDiscountFactor()));
+        sb.append(String.format("✅ Số patterns tìm được: %d\n", result.getPatternCount()));
+        sb.append(String.format("⏱️ Thời gian thực thi: %d ms", result.getExecutionTimeMs()));
         
         taSummary.setText(sb.toString());
         
-        // ⭐ Table - THÊM CỘT AU
         tableModel.setRowCount(0);
         int rank = 1;
         for (Pattern pattern : result.getHighUtilityPatterns()) {
@@ -643,7 +654,7 @@ public class MainFrame extends JFrame {
                 String.format("%.2f", pattern.getUtility()),
                 pattern.getSupport(),
                 pattern.getSize(),
-                String.format("%.2f", pattern.getAverageUtility())  // ⭐ THÊM MỚI
+                String.format("%.2f", pattern.getAverageUtility())  // AU = Utility / Size
             });
         }
     }
