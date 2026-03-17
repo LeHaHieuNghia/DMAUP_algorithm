@@ -55,20 +55,20 @@ public class Pattern implements Comparable<Pattern> {
     }
     
     /**
-     * ⭐ THÊM MỚI: Tính Average Utility (AU)
-     * AU = Total Utility / Support
+     * ⭐ CẬP NHẬT: Tính Average Utility (AU)
+     * AU = Total Utility / Size (số lượng items trong pattern)
      */
     public double getAverageUtility() {
-        if (support == 0) {
+        if (items.size() == 0) {
             return 0.0;
         }
-        return utility / support;
+        return utility / items.size();
     }
     
     @Override
     public String toString() {
-        return String.format("%s: utility=%.2f, support=%d, AU=%.2f", 
-                           getPatternString(), utility, support, getAverageUtility());
+        return String.format("%s: utility=%.2f, support=%d, size=%d, AU=%.2f", 
+                           getPatternString(), utility, support, items.size(), getAverageUtility());
     }
     
     @Override
